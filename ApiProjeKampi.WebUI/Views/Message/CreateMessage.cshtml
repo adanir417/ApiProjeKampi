@@ -1,0 +1,70 @@
+﻿@model CreateMessageDto
+
+@{
+    ViewData["Title"] = "CreateMessage";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+@*
+
+
+ public int MessageId { get; set; }
+        public string NameSurname { get; set; }
+        public string Email { get; set; }
+        public string Subject { get; set; }
+        public string MessageDetails { get; set; }
+        public DateTime SendDate { get; set; }
+        public bool IsRead { get; set; }
+
+*@
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Yeni Mesaj Oluştur</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" asp-action="CreateMessage" asp-controller="Message">
+                            <div class="mb-3">
+                                <label class="form-label">Gönderen Ad Soyad </label>
+                                <input type="text" class="form-control" asp-for="NameSurname" placeholder="Gönderen Adını Soyadını Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">E-Posta </label>
+                                <input type="email" class="form-control" asp-for="Email" placeholder="E-Posta Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Konu </label>
+                                <input type="text" class="form-control" asp-for="Subject" placeholder="Konu Giriniz" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Mesaj </label>
+                                <textarea class="form-control" asp-for="MessageDetails" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Gönderme Tarihi </label>
+                                <input type="datetime" class="form-control" asp-for="SendDate" required></input>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="IsRead" asp-for="IsRead">
+                                <label class="form-check-label" for="IsRead">
+                                    Okundu Mu?
+                                </label>
+                            </div>
+
+                            <button class="btn btn-primary">Mesaj Oluştur</button>
+                            <a href="/Contact" class="btn btn-secondary">Geri</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

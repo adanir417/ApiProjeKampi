@@ -1,0 +1,42 @@
+﻿@model List<ResultImageDto>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-body" >
+                        <div class="d-flex flex-row">
+                            <a asp-controller="Gallery" asp-action="CreateImage" class="btn btn-primary">Görsel Ekle</a>
+                        </div>
+                        <div class="row mt-4">
+                            @foreach (var item in Model)
+                            {
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+                                    <div class="card h-100" style="border: solid 1px #1a75ff; padding: 5px;">
+                                        <img src="@item.ImageUrl" class="rounded card-img-top" alt="@item.ImageTitle" />
+                                        <div class="card-body">
+                                            <h5 class="card-title">@item.ImageTitle</h5>
+                                            <a asp-controller="Gallery" asp-action="DeleteImage" asp-route-id="@item.ImageId" class="btn btn-primary">Görseli Sil</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+

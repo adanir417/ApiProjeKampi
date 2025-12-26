@@ -1,0 +1,68 @@
+﻿@model CreateReservationDto
+@{
+    Layout = null;
+}
+
+<section id="book-a-table" class="book-a-table section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Rezervasyon</h2>
+        <p><span>Yerini </span> <span class="description-title">Şimdiden Ayırt<br></span></p>
+    </div><!-- End Section Title -->
+
+    <div class="container">
+
+        <div class="row g-0" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="col-lg-4 reservation-img" style="background-image: url(img/reservation.jpg);"></div>
+
+            <div class="col-lg-8 d-flex align-items-center reservation-form-bg" data-aos="fade-up" data-aos-delay="200">
+                @* <form action="forms/book-a-table.php" method="post" role="form" class="php-email-form"> *@
+                <form id="reservationForm" class="php-email-form">
+                    <div class="row gy-4">
+                        <div class="col-lg-4 col-md-6">
+                            <input type="text" name="NameSurname" class="form-control" id="name" placeholder="Adınız" required="">
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <input type="email" class="form-control" name="Email" id="email" placeholder="E-Postanız" required="">
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <input type="text" class="form-control" name="PhoneNumber" id="phone" placeholder="Telefon Numaranız" required="">
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <input type="date" name="ReservationDate" class="form-control" id="date" placeholder="Tarih" required="">
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <input type="time" class="form-control" name="ReservationTime" id="time" placeholder="Saat" required="">
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <input type="number" class="form-control" name="CountOfPeople" id="people" placeholder="Katılacak Kişi Sayısı" required="">
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <textarea id="form-message" class="form-control" name="Message" rows="5" placeholder="Message"></textarea>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <div class="loading">Loading</div>
+                        @if (ViewBag.ReservationError != null)
+                        {
+                            <div class="error-message"></div>
+                            @*  <div class="error-message">@ViewBag.Error</div> *@
+                        }
+                        else
+                        {
+                            <div class="sent-message">Rezervasyon işleminiz tarafımıza ulaştı. Ekiplerimiz mümkün olan en kısa sürede size email veya telefon üzerinden dönüş sağlayacaktır.</div>
+                        }
+                        <button type="submit">Rezervasyonu Tamamla</button>
+                    </div>
+                </form>
+            </div><!-- End Reservation Form -->
+
+        </div>
+
+    </div>
+
+</section>

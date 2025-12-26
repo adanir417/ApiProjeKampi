@@ -1,0 +1,55 @@
+﻿@model UpdateContactDto
+
+@{
+    ViewData["Title"] = "UpdateContact";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>İletişim Bilgisi Güncelle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" asp-action="UpdateContact" asp-controller="Contact">
+                            <input type="hidden" asp-for="ContactId" value="@Model.ContactId"></input>
+                            <div class="mb-3">
+                                <label class="form-label">Harita Konumu </label>
+                                <input type="text" class="form-control" asp-for="MapLocation" placeholder="Harita Konumu Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Alt Başlık: </label>
+                                <input type="text" class="form-control" asp-for="Address" placeholder="Adres Giriniz" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Telefon: </label>
+                                <input type="text" class="form-control" asp-for="Phone" required></input>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">E-Posta: </label>
+                                <input type="text" class="form-control" asp-for="Email" placeholder="E-Posta Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Çalışma Saatleri: </label>
+                                <input type="text" class="form-control" asp-for="OpenHours" placeholder="Çalışma Saatlerini Giriniz" required />
+                            </div>
+
+                            <button class="btn btn-primary">İletişim Bilgisi Güncelle</button>
+                            <a href="/Contact" class="btn btn-secondary">Geri</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+

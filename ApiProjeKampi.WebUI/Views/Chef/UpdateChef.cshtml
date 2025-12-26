@@ -1,0 +1,47 @@
+﻿@model UpdateChefDto
+
+@{
+    ViewData["Title"] = "UpdateChef";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Şef Güncelle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" asp-action="UpdateChef" asp-controller="Chef">
+                            <input type="hidden" asp-for="ChefId" value="@Model.ChefId"></input>
+                            <div class="mb-3">
+                                <label class="form-label">Ad Soyad: </label>
+                                <input type="text" class="form-control" asp-for="NameSurname" placeholder="Ad Soyad Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Başlık: </label>
+                                <input type="text" class="form-control" asp-for="Title" placeholder="Başlık Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Açıklama: </label>
+                                <textarea class="form-control" asp-for="Description" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Resim Linki: </label>
+                                <input type="text" class="form-control" asp-for="ImageUrl" placeholder="Resim Linki Giriniz" required />
+                            </div>
+                            <button class="btn btn-primary">Şef Güncelle</button>
+                            <a href="/Chef" class="btn btn-secondary">Geri</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+

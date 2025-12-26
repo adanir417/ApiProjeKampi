@@ -1,0 +1,43 @@
+﻿@model ImagesApiDto
+
+@{
+    ViewData["Title"] = "Görsel Ekle";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+@* <div class="container mt-4"> *@
+<div class="d-flex flex-column justify-content-center align-items-center">
+    <h4>Resim Yükleme Formu </h4>
+    <hr />
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Warning"] != null)
+    {
+        <div class="alert alert-warning">@TempData["Warning"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <form asp-controller="Gallery" asp-action="CreateImage" method="post" enctype="multipart/form-data">
+        <div class="form-group mb-3">
+            <div class="d-flex flex-column">
+                <label class="form-label-lg">Resim Adı</label>
+                <input type="text" asp-for="ImageName" class="form-control-lg" />
+            </div>
+            <div class="d-flex flex-column mt-3 mb-3">
+                <label class="form-label-lg">Görsel Seçin</label>
+                <input asp-for="ImageFile" type="file" class="form-control-lg" />
+            </div>
+            <span asp-validation-for="ImageFile" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Görsel Ekle</button>
+        <a asp-controller="Gallery" asp-action="Index" class="btn btn-secondary text-danger" >Galeriye Geri Dön</a>
+    </form>
+</div>
+

@@ -1,0 +1,53 @@
+﻿@model CreateYummyEventDto
+
+@{
+    ViewData["Title"] = "CreateYummyEvent";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Yeni Yummy Etkinlik Oluştur</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" asp-action="CreateYummyEvent" asp-controller="YummyEvent">
+                            <div class="mb-3">
+                                <label class="form-label">Başlık: </label>
+                                <input type="text" class="form-control" asp-for="Title" placeholder="Başlık Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Açıklama: </label>
+                                <input type="text" class="form-control" asp-for="Description" placeholder="Açıklama Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Resim Linki: </label>
+                                <input type="text" class="form-control" asp-for="ImageURL" placeholder="Açıklama Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <input type="checkbox" class="form-check-input" asp-for="Status" />
+                                <label class="form-check-label"> Durum </label>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Fiyat: </label>
+                                <input type="number" step="0.01" class="form-control" asp-for="Price" required />
+                            </div>
+                            
+                            <button class="btn btn-primary">Önce Çıkan oluştur</button>
+                            <a href="/YummyEvent" class="btn btn-secondary">Geri</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+

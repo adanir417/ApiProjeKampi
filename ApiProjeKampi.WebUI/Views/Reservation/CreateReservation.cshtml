@@ -1,0 +1,69 @@
+﻿@model CreateReservationDto
+
+@{
+    ViewData["Title"] = "CreateReservation";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Rezervasyon Oluştur</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" asp-action="CreateReservation" asp-controller="Reservation">
+                            <div class="mb-3">
+                                <label class="form-label">Ad Soyad </label>
+                                <input type="text" class="form-control" asp-for="NameSurname" placeholder="Ad Soyad Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">E-Posta </label>
+                                <input type="email" class="form-control" asp-for="Email" placeholder="örn: oem@oem.com" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Telefon Numarası </label>
+                                <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{2}-[0-9]{2}" placeholder="Örn: 555-444-22-33" class="form-control" asp-for="PhoneNumber" required></input>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Rezervasyon Tarihi </label>
+                                <input type="date" class="form-control" asp-for="ReservationDate"  required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Rezervasyon Saati </label>
+                                <input type="time" class="form-control" asp-for="ReservationTime" placeholder="Rezervasyon Saatini Giriniz." required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Kişi Sayısı </label>
+                                <input type="number" step="1" class="form-control" asp-for="CountOfPeople" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Mesaj </label>
+                                <input type="text" class="form-control" asp-for="Message" placeholder="Mesaj Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Rezervasyon Durumu </label>
+                                <input type="text" class="form-control" asp-for="ReservationStatus" placeholder="Rezervasyon Durumunu Giriniz" required />
+                            </div>     
+                            <button class="btn btn-primary">Rezervasyon oluştur</button>
+                            <a href="/Reservation" class="btn btn-secondary">Geri</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+

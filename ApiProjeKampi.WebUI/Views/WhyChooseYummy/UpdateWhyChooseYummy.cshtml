@@ -1,0 +1,45 @@
+﻿@model UpdateWhyChooseYummyDto
+
+@{
+    ViewData["Title"] = "UpdateWhyChooseYummy";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Neden Yummy Alanı Güncelle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" asp-action="UpdateWhyChooseYummy" asp-controller="WhyChooseYummy">
+                            <input type="hidden" asp-for="ServiceId" value="@Model.ServiceId"></input>
+                            <div class="mb-3">
+                                <label class="form-label">Başlık: </label>
+                                <input type="text" class="form-control" asp-for="Title" placeholder="Başlık Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Açıklama: </label>
+                                <input type="text" class="form-control" asp-for="Description" placeholder="Açıklama Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">İkon Linki: </label>
+                                <input type="text" class="form-control" asp-for="IconUrl" placeholder="İkon Linki Giriniz" required />
+                            </div>
+                            <button class="btn btn-primary">Neden Yummy Alanı Güncelle</button>
+                            <a href="/WhyChooseYummy" class="btn btn-secondary">Geri</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+

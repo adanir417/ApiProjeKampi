@@ -1,0 +1,48 @@
+﻿@model UpdateTestimonialDto
+
+@{
+    ViewData["Title"] = "UpdateTestimonial";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Müşteri Yorumu Güncelle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" asp-action="UpdateTestimonial" asp-controller="Testimonial">
+                            <input type="hidden" asp-for="TestimonialId" value="@Model.TestimonialId"></input>
+                            <div class="mb-3">
+                                <label class="form-label">Müşteri Adı Soyadı: </label>
+                                <input type="text" class="form-control" asp-for="NameSurname" placeholder="Müşteri Adı Soyadı Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Başlık: </label>
+                                <input type="text" class="form-control" asp-for="Title" placeholder="Başlık Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Müşteri Yorumu: </label>
+                                <input type="text" class="form-control" asp-for="Comment" placeholder="Müşteri Yorumu Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Müşteri Resim Linki: </label>
+                                <input type="text" class="form-control" asp-for="ImageUrl" placeholder="Müşteri Resim Giriniz" required />
+                            </div>
+                            <button class="btn btn-primary">Müşteri Yorumu Güncelle</button>
+                            <a href="/Testimonial" class="btn btn-secondary">Geri</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+

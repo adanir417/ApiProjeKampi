@@ -1,0 +1,256 @@
+﻿@{
+    Layout = null;
+}
+
+<!-- Vertically Center -->
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog"
+     aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                add content here..
+            </div>
+            <div class="modal-footer bg-whitesmoke br">
+                <button type="button" class="btn btn-primary">Save</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog"
+     aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalCenterTitle">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div> *@
+
+<!--MODAL CODE START-->
+<!-- Modern Popup Modal -->
+
+<div class="modal fade" id="reservationDetailModal" tabindex="-1" aria-labelledby="reservationDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content border-0 shadow-lg rounded-4" style="background: white;">
+            <!-- Modal Header -->
+            <div class="modal-header border-0 bg-gradient-primary text-white rounded-top-4 py-4 position-relative">
+                <div>
+                    <h5 class="modal-title fw-bold mb-1" id="reservationDetailModalLabel">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <span id="modal-title">Rezervasyon Detayları</span>
+                    </h5>
+                    <small class="opacity-75">Grup rezervasyon bilgileri</small>
+                </div>
+                <button id="modal-close-button-upper" type="button" class="btn-close btn-close-white modal-close-btn" data-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+
+            @* <div class="modal-body">
+                add content here..
+            </div> *@
+
+            <!-- Modal Body -->
+            <div class="modal-body p-4">
+                <div class="row g-4">
+                    <!-- Left Column -->
+                    <div class="col-md-6">
+                        <div class="detail-card p-3 rounded-3 bg-light h-100">
+                            <h6 class="text-info fw-bold mb-3">
+                                <i class="fas fa-user-circle me-2"></i>Yetkili Bilgileri
+                            </h6>
+                            <div class="detail-item mb-3">
+                                <label class="text-muted small mb-1">Yetkili Kişi</label>
+                                <p class="mb-0 fw-semibold" id="modal-responsible">
+                                    <i class="fas fa-user text-info me-2"></i>
+                                    <span></span>
+                                </p>
+                            </div>
+                            <div class="detail-item">
+                                <label class="text-muted small mb-1">E-posta</label>
+                                <p class="mb-0" id="modal-email">
+                                    <i class="fas fa-envelope text-info me-2"></i>
+                                    <span></span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-6">
+                        <div class="detail-card p-3 rounded-3 bg-light h-100">
+                            <h6 class="text-success fw-bold mb-3">
+                                <i class="fas fa-calendar-check me-2"></i>Rezervasyon Bilgileri
+                            </h6>
+                            <div class="detail-item mb-3">
+                                <label class="text-muted small mb-1">Kişi Sayısı</label>
+                                <p class="mb-0 fw-semibold" id="modal-person-count">
+                                    <i class="fas fa-user-friends text-success me-2"></i>
+                                    <span></span>
+                                </p>
+                            </div>
+                            <div class="detail-item">
+                                <label class="text-muted small mb-1">Rezervasyon Tarihi</label>
+                                <p class="mb-0" id="modal-reservation-date">
+                                    <i class="fas fa-calendar-alt text-success me-2"></i>
+                                    <span></span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status and Priority -->
+                    <div class="col-12">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="detail-card p-3 rounded-3 bg-light">
+                                    <label class="text-muted small mb-2">Durum</label>
+                                    <div id="modal-status">
+                                        <!-- Status badge will be inserted here -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="detail-card p-3 rounded-3 bg-light">
+                                    <label class="text-muted small mb-2">Öncelik</label>
+                                    <div id="modal-priority">
+                                        <!-- Priority badge will be inserted here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Last Process Date -->
+                    <div class="col-12 mt-4">
+                        <div class="detail-card p-3 rounded-3 bg-light">
+                            <label class="text-muted small mb-1">Son İşlem Tarihi</label>
+                            <p class="mb-0" id="modal-last-process">
+                                <i class="fas fa-clock text-warning me-2"></i>
+                                <span></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Details -->
+                    <div class="col-12 mt-4">
+                        <div class="detail-card p-3 rounded-3 bg-light">
+                            <label class="text-muted small mb-2">
+                                <i class="fas fa-file-alt me-2"></i>Detaylı Açıklama
+                            </label>
+                            <p class="mb-0 text-justify" id="modal-details"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            @* <div class="modal-footer bg-whitesmoke br">
+                <button type="button" class="btn btn-primary">Save</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div> *@
+
+            <!-- Modal Footer -->
+            <div class="modal-footer border-0 bg-light rounded-bottom-4">
+                <button id='close-modal-button' type="button" class="btn btn-secondary rounded-pill px-4 modal-action-btn" data-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Kapat
+                </button>
+                <button type="button" class="btn btn-primary rounded-pill px-4 modal-action-btn">
+                    <i class="fas fa-edit me-2"></i>Düzenle
+                </button>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const detailButtons = document.querySelectorAll('.detail-btn');
+        const modalElement = document.getElementById('reservationDetailModal');     
+       
+
+        detailButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                // Get data from button attributes
+                const title = this.getAttribute('data-title');
+                const responsible = this.getAttribute('data-responsible');
+                const email = this.getAttribute('data-email');
+                const status = this.getAttribute('data-status');
+                const personCount = this.getAttribute('data-person-count');
+                const reservationDate = this.getAttribute('data-reservation-date');
+                const lastProcess = this.getAttribute('data-last-process');
+                const priority = this.getAttribute('data-priority');
+                const details = this.getAttribute('data-details');
+                const statusClass = this.getAttribute('data-status-class');
+                const statusIcon = this.getAttribute('data-status-icon');
+                const priorityIcon = this.getAttribute('data-priority-icon');
+
+                // Update modal content
+                document.getElementById('modal-title').textContent = title;
+                document.querySelector('#modal-responsible span').textContent = responsible;
+                document.querySelector('#modal-email span').textContent = email || 'Belirtilmemiş';
+                document.querySelector('#modal-person-count span').textContent = personCount + ' Kişi';
+                document.querySelector('#modal-reservation-date span').textContent = reservationDate;
+                document.querySelector('#modal-last-process span').textContent = lastProcess;
+                document.getElementById('modal-details').textContent = details || 'Detay bilgisi bulunmamaktadır.';
+
+                // Update status badge
+                document.getElementById('modal-status').innerHTML = `
+                    <span class="badge ${statusClass} px-3 py-2 rounded-pill fs-6">
+                        <i class="${statusIcon} me-1"></i>
+                        ${status}
+                    </span>
+                `;
+
+                // Update priority badge
+                document.getElementById('modal-priority').innerHTML = `
+                    <span class="badge bg-light text-dark px-3 py-2 rounded-pill fs-6">
+                        <i class="${priorityIcon} me-1"></i>
+                        ${priority}
+                    </span>
+                `;
+
+                // Show modal using Bootstrap 5 (default backdrop)
+                const modal = new bootstrap.Modal(modalElement, {
+                    keyboard: true,
+                    focus: true
+                });
+                modal.show();
+
+               
+
+                 const closeModalButton = document.getElementById('close-modal-button');
+
+                 closeModalButton.addEventListener('click', function() {
+                    modal.hide();
+                 });
+
+                 const closeModalButtonUpper = document.getElementById('modal-close-button-upper');
+
+                 closeModalButtonUpper.addEventListener('click', function() {
+                    modal.hide();
+                 });
+
+
+            });
+        });
+        // No custom close or backdrop handlers needed; Bootstrap handles this by default
+    });
+</script>

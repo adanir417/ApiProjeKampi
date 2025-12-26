@@ -1,0 +1,195 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+
+
+@await Component.InvokeAsync("_HeadAdminLayoutComponentPartial")
+
+<body>
+	 <div class="loader"></div> 
+	<div id="app">
+		<div class="main-wrapper main-wrapper-1">
+			<div class="navbar-bg"></div>
+
+			@await Component.InvokeAsync("_NavbarAdminLayoutComponentPartial")
+
+			@await Component.InvokeAsync("_SidebarAdminLayoutComponentPartial")
+			<!-- Main Content -->
+			<div class="main-content"> 
+                
+				@RenderBody()
+
+				@await Component.InvokeAsync("_SettingsSidebarAdminLayoutComponentPartial")
+
+                @await Html.PartialAsync("_ModalsPartial")
+                
+
+
+			</div>
+			<footer class="main-footer">
+				<div class="footer-left">
+					<a href="templateshub.net">Templateshub</a></a>
+				</div>
+				<div class="footer-right">
+				</div>
+			</footer>
+		</div>
+	</div>
+
+
+
+	<!-- Chart js script -->
+	@* <script type="module" src="~/lib/Chart_js/chart.js"></script> *@
+	@* <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> *@
+	@* <script src="~/lib/chart.js/dist/chart.umd.js"></script> *@
+	@* <script src="~/lib/chart.js/dist/chart.umd.min.js"></script> *@
+
+	
+	<!-- JS Libraies -->
+	@*  <script src="~/otikaAssets/bundles/apexcharts/apexcharts.min.js"></script> *@
+	
+    @* <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script> *@
+
+    <!-- General JS Scripts -->
+     <script src="~/otikaAssets/js/app.min.js"></script>   
+    <!-- Page Specific JS File -->
+   
+    <!-- Template JS File -->
+    <script src="~/otikaAssets/js/scripts.js"></script>
+    <!-- Custom JS File -->
+    <script src="~/otikaAssets/js/custom.js"></script> 
+
+
+
+
+
+
+	@* <script>
+        // import Chart from 'chart.js/auto';
+        // window.Chart = Chart; // Chart'ı global window objesine ekler.
+        const myChartContext  = document.getElementById('myChart');
+
+        new Chart(myChartContext , {
+          type: 'bar',
+          data: {
+            labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+            datasets: [{
+              label: '# of Votes',
+              data: [12, 19, 3, 5, 2, 3],
+              borderWidth: 1
+            }]
+          },
+          options: {
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+    </script> *@
+
+	@*   <script>
+        // Kodu izole eden IIFE yapısı
+        (function() {
+            // Buradaki 'myChartContext' değişkeni artık sadece bu fonksiyonun içindedir.
+            // Global kapsamdaki başka bir değişkenle çakışmaz.
+            const myChartContext = document.getElementById('myChart');
+
+            new Chart(myChartContext, {
+                type: 'bar',
+                data: {
+                    labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+                    datasets: [{
+                        label: '# of Votes',
+                        data: [12, 19, 3, 5, 2, 3],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        })(); // Fonksiyonu hemen çalıştır.
+    </script> *@
+
+
+	@* <script>
+		// Kodu izole eden IIFE yapısı
+		(function() {
+			// Buradaki 'myChartContext' değişkeni artık sadece bu fonksiyonun içindedir.
+			// Global kapsamdaki başka bir değişkenle çakışmaz.
+			const myChartContext = document.getElementById('myChart');
+
+			new Chart(myChartContext, {
+				type: 'line',
+				data: {
+					labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+					datasets: [{
+						label: '# of Votes',
+						data: [12, 19, 3, 5, 2, 3],
+						borderWidth: 1,
+						fill: false,
+						borderColor: 'rgb(75, 192, 192)',
+						tension: 0.1
+					}]
+				},
+				options: {
+					scales: {
+						y: {
+							beginAtZero: true
+						}
+					}
+				}
+			});
+		})(); // Fonksiyonu hemen çalıştır.
+	</script> *@
+
+
+    
+
+
+</body>
+    @* @{
+        var chartLabels = new[] { "Red", "Blue", "Yellow", "Green", "Purple", "Orange" };
+        var chartData = new[] { 12, 19, 3, 5, 2, 3 };
+    }
+    <script>
+        var chartLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(chartLabels));
+        var chartData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(chartData));
+    </script>
+    <canvas id="myChart" style="width:100%;max-width:700px;"></canvas>
+    <script>
+        (function() {
+            const myChartContext = document.getElementById('myChart').getContext('2d');
+            new Chart(myChartContext, {
+                type: 'line',
+                data: {
+                    labels: chartLabels,
+                    datasets: [{
+                        label: '# of Votes',
+                        data: chartData,
+                        borderWidth: 1,
+                        fill: false,
+                        borderColor: 'rgb(75, 192, 192)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        })();
+    </script> *@
+</html>

@@ -1,0 +1,43 @@
+﻿@model string
+
+@{
+    ViewData["Title"] = "CreateRecipeWithAIChat";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Yapay zeka ile Tarif Oluştur</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" asp-action="CreateRecipeWithAIChat" asp-controller="AI">
+                            <div class="mb-3">
+                                <label class="form-label">Elinizdeki Malzemeler </label>
+                                <input type="text" class="form-control" name="ingredients" placeholder="Malzemeleri Giriniz." required />
+                            </div>
+
+                            <button class="btn btn-primary">Tarif Oluştur</button>
+                            <a href="/Contact" class="btn btn-secondary">Geri</a>
+                        </form>
+
+                        <div>
+                            <h2>Tarif : </h2>
+                            <br />
+                            <br />
+                            @Html.Raw(ViewBag.recipe)
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+

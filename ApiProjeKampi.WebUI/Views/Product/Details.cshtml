@@ -1,0 +1,56 @@
+﻿@model GetProductWithCategoryDto
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Ürün Detayı</h4>
+                    </div>
+                    <div class="card-body">
+                        <form>                           
+                            <div class="mb-3">
+                                <label class="form-label">Ürün Adı: </label>
+                                <input type="text" class="form-control" asp-for="ProductName"  />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Ürün Açıklaması: </label>
+                                @* <input type="text" class="form-control" asp-for="ProductDescription"  /> *@
+                                <textarea class="form-control" asp-for="ProductDescription" ></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Ürün Fiyatı: </label>
+                                <input type="text" value="@Model.Price" class="form-control" asp-for="Price"  />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Ürün Görseli: </label>
+                                <img src="@Model.ImageUrl" class="img-thumbnail"></img>                                
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Kategori: </label>
+                                <select class="form-control">
+                                    <option value="">@Model.CategoryName</option>
+                                </select>
+                            </div>
+                            
+                            <a href="/Product" class="btn btn-primary">Geri</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+

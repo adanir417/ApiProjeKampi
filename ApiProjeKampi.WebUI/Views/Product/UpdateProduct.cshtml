@@ -1,0 +1,61 @@
+﻿@model UpdateProductDto
+
+@{
+    ViewData["Title"] = "UpdateProduct";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Ürün Güncelle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            <input type="hidden" asp-for="ProductId" />
+                            <div class="mb-3">
+                                <label class="form-label">Ürün Adı: </label>
+                                <input type="text" class="form-control" asp-for="ProductName" placeholder="Ürün Adı Giriniz" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Ürün Açıklaması: </label>
+                                @* <input type="text" class="form-control" asp-for="ProductDescription" placeholder="Ürün Açıklaması Giriniz" required /> *@
+                                <textarea class="form-control" asp-for="ProductDescription" required></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Ürün Fiyatı: </label>
+                                <input type="number" min="0" step=".01" class="form-control" asp-for="Price" placeholder="Ürün Fiyatını Giriniz" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Ürün Resim Linki: </label>
+                                <input type="text" class="form-control" asp-for="ImageUrl" placeholder="Ürün Resim Linki Giriniz" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Kategori Seçiniz: </label>
+                                <select class="form-control" asp-for="CategoryId" asp-items="ViewBag.Categories">
+                                    <option value="">Kategori Seçiniz</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn-primary">Ürün Güncelle</button>
+                            <a href="/Product" class="btn btn-secondary">Geri</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+

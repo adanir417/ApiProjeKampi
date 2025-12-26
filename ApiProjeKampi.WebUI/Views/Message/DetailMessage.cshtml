@@ -1,0 +1,58 @@
+﻿@model GetMessageByIDDto
+
+@{
+    ViewData["Title"] = "DetailMessage";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Mesaj Detayı</h4>
+                    </div>
+                    <div class="card-body">
+                        <form >
+                            <input type="hidden" asp-for="MessageId" value="@Model.MessageId"></input>
+                            <div class="mb-3">
+                                <label class="form-label">Gönderen Ad Soyad </label>
+                                <input type="text" class="form-control" asp-for="NameSurname" placeholder="Gönderen Adını Soyadını Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">E-Posta </label>
+                                <input type="email" class="form-control" asp-for="Email" placeholder="E-Posta Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Konu </label>
+                                <input type="text" class="form-control" asp-for="Subject" placeholder="Konu Giriniz" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Mesaj </label>
+                                <textarea class="form-control" asp-for="MessageDetails" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Gönderme Tarihi </label>
+                                <input type="datetime" class="form-control" asp-for="SendDate" required></input>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="IsRead" asp-for="IsRead">
+                                <label class="form-check-label" for="IsRead">
+                                    Okundu Mu?
+                                </label>
+                            </div>
+                           
+                            <a href="/Message" class="btn btn-secondary">Geri</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+

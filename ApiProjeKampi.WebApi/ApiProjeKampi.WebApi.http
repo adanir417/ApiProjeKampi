@@ -1,0 +1,11 @@
+@ApiProjeKampi.WebApi_HostAddress = http://localhost:5270
+
+GET {{ApiProjeKampi.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{ApiProjeKampi.WebApi_HostAddress}}/api/just
+Accept: application/json
+
+###

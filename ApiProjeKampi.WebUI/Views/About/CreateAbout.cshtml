@@ -1,0 +1,57 @@
+﻿@model CreateAboutDto
+
+@{
+    ViewData["Title"] = "CreateAbout";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Yeni Hakkımızda Alanı Oluştur</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" asp-action="CreateAbout" asp-controller="About">
+                            <div class="mb-3">
+                                <label class="form-label">Başlık: </label>
+                                <input type="text" class="form-control" asp-for="AboutTitle" placeholder="Başlık Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Resim Linki: </label>
+                                <input type="text" class="form-control" asp-for="AboutImageUrl" placeholder="Resim Linki Giriniz" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Video Resim Linki: </label>
+                                <input type="text" class="form-control" asp-for="VideoCoverImageUrl" required placeholder="Video Resim Linki Giriniz"></input>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Video Linki: </label>
+                                <input type="text" class="form-control" asp-for="VideoUrl" placeholder="Video Linki Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Açıklama: </label>
+                                <input type="text" class="form-control" asp-for="Description" placeholder="Açıklama Giriniz" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Reservasyon Numarası: </label>
+                                <input type="text" class="form-control" asp-for="ReservationNumber" placeholder="Rezervasyon Numarası Giriniz" required />
+                            </div>
+
+                            <button class="btn btn-primary">Hakkımızda Alanı oluştur</button>
+                            <a href="/About" class="btn btn-secondary">Geri</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
