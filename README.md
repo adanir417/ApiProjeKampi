@@ -181,7 +181,7 @@ Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları izleyin.
 
 ### 1. Projeyi Klonlayın
 ```bash
-git clone https://github.com/kullaniciAdi/ApiProjeKampi.git
+git clone https://github.com/adanir417/ApiProjeKampi.git
 cd ApiProjeKampi
 ```
 
